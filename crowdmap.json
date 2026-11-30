@@ -1,0 +1,9 @@
+{
+  "game": {
+    "id": "starmourn",
+    "title": "The Starmourn Map"
+  },
+  "map": {
+    "source": "Map/map"
+  }
+}

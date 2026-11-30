@@ -1,25 +1,13 @@
-name: Publish new map version
+name: Publish map artifacts
 
 on:
   push:
-    branches:
-      - development
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  publish-new-map:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v7
-    - uses: actions/setup-node@v7.1.0
-    - name: Generate map data compatible with map reader as well as json files
-      run: |
-        yarn install --frozen-lockfile
-        node ./map-utilities/generate-map.mjs
-
-    - name: Copy map file to website directory
-      run: |
-        cp -R Map/ website/
-    - uses: JamesIves/github-pages-deploy-action@v4.9.0
-      with:
-        branch: gh-pages
-        folder: website
+  publish:
+    uses: IRE-Mudlet-Mapping/CrowdmapPlatform/.github/workflows/publish-map.yml@v1
